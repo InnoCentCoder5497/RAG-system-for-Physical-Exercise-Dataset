@@ -1,4 +1,4 @@
-from utils import get_vector_store, get_embedding_model, get_llm
+from src.utils import get_vector_store, get_embedding_model, get_llm
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser

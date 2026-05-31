@@ -1,4 +1,4 @@
-from utils import get_embedding_model, get_vector_store
+from src.utils import get_embedding_model, get_vector_store
 
 def main():
     collection_name = 'fitness_data_v3'
