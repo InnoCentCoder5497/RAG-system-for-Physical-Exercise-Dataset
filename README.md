@@ -28,4 +28,4 @@ constraints
 specific_exercise = No
 muscle_group = contraint - muscle - precision @ 5 with primary muscles
 equipment_constraint = constraint - equipment - should match (yes and No)
-routine - both contraint - muscle - precision @ 5 & constraint - equipment - should match
+routine - contraint - muscle - precision @ 5 

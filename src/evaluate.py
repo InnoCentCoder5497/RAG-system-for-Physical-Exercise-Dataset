@@ -44,9 +44,12 @@ def evaluate(retriever):
     for data in golden_dataset:
         result = dict()
         retrived_exercises = []
+        primary_muscles = set()
+        equipment = set()
         ground_truth = data['relevant_exercises']
         query = data['query']
         query_type = data['query_type']
+        query_constraints = data['constraints']
         
         result['query'] = query
         result['ground_truth'] = ground_truth
@@ -57,6 +60,10 @@ def evaluate(retriever):
         
         for doc in docs:
             retrived_exercises.append(doc.metadata['name'])
+            equipment.update([doc.metadata['equipment']])
+            primary_muscles.update(set(doc.metadata['p_muscles']))
+          
+
             
         result['retrived_exercises top 5'] = retrived_exercises[:5]
         
@@ -69,6 +76,13 @@ def evaluate(retriever):
             result['recall_1'] = calc_recall_at_k(ground_truth, retrived_exercises, k = 1)
         elif query_type == 'muscle_group':
             result['precision_5'] = calc_precision_at_k(ground_truth, retrived_exercises, k = 5)
+            result['precision_5_muscles'] = calc_precision_at_k(query_constraints.get('muscle', {}), list(primary_muscles), k = 5)
+        elif query_type == 'equipment_constraint':
+            print(query_constraints['equipment'])  
+            print(equipment)
+            result['equipment_match'] = int(query_constraints['equipment'] in equipment)
+        elif query_type == 'routine':
+            result['precision_5_muscles'] = calc_precision_at_k(query_constraints.get('muscle', {}), list(primary_muscles), k = 5)
         
         results_data.append(result)
     
@@ -86,7 +100,7 @@ def build_metrics(results):
     
     by_type = (
         results
-        .groupby('query_type')[['recall_5', 'recall_10', 'rr_val', 'recall_1', 'precision_5']]
+        .groupby('query_type')[['recall_5', 'recall_10', 'rr_val', 'recall_1', 'precision_5', 'precision_5_muscles', 'equipment_match']]
         .mean()
         .mul(100)
     )
@@ -99,7 +113,9 @@ def build_metrics(results):
         'recall_10': 'Recall@10 (%)',
         'rr_val': 'MRR (%)',
         'recall_1': 'Recall@1 (%)',
-        'precision_5': 'Precision@1 (%)'
+        'precision_5': 'Precision@1 (%)',
+        'precision_5_muscles' : 'Muscle Precision@5 (%)',
+        'equipment_match': 'Equipment Match (%)'
     })
 
     # Make query type a normal column instead of index

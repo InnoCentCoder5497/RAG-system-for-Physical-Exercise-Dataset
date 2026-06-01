@@ -98,7 +98,6 @@ def get_retrieval_golden_dataset():
             "relevant_exercises": ["One Arm Dumbbell Row", "Bent Over Row"],
             "query_type": "routine",
             "constraints": {
-                "equipment": "dumbbell",
                 "muscle": ["lats", "middle back", "lower back", "traps"]
             },
         },
@@ -193,7 +192,6 @@ def get_retrieval_golden_dataset():
             "relevant_exercises": ["Overhead Press", "Lateral Raise", "Front Raise"],
             "query_type": "routine",
             "constraints": {
-                "equipment": None,
                 "muscle": ["shoulders"]
             },
         },
@@ -242,7 +240,6 @@ def get_retrieval_golden_dataset():
             "relevant_exercises": ["Bodyweight Squat", "Push Ups", "Pull Ups", "Plank"],
             "query_type": "routine",
             "constraints": {
-                "equipment": "body only",
                 "muscle": ["abdominals"]
             },
         }
