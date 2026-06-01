@@ -78,8 +78,6 @@ def evaluate(retriever):
             result['precision_5'] = calc_precision_at_k(ground_truth, retrived_exercises, k = 5)
             result['precision_5_muscles'] = calc_precision_at_k(query_constraints.get('muscle', {}), list(primary_muscles), k = 5)
         elif query_type == 'equipment_constraint':
-            print(query_constraints['equipment'])  
-            print(equipment)
             result['equipment_match'] = int(query_constraints['equipment'] in equipment)
         elif query_type == 'routine':
             result['precision_5_muscles'] = calc_precision_at_k(query_constraints.get('muscle', {}), list(primary_muscles), k = 5)
